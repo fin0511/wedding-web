@@ -1,0 +1,415 @@
+ <!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Josefin+Sans:wght@300;400&amp;display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    .font-display { font-family: 'Cormorant Garamond', serif; }
+    .font-body { font-family: 'Josefin Sans', sans-serif; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes petal {
+      0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(800px) rotate(720deg); opacity: 0; }
+    }
+    .animate-fade-up { animation: fadeUp 1s ease forwards; }
+    .animate-fade-in { animation: fadeIn 1.5s ease forwards; }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-petal { animation: petal linear infinite; }
+
+    .section-hidden { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+    .section-visible { opacity: 1; transform: translateY(0); }
+
+    .petal {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border-radius: 50% 0 50% 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .cover-overlay {
+      background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 100%);
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      padding: 12px 24px; border-radius: 8px; z-index: 100;
+      animation: fadeUp 0.3s ease forwards;
+    }
+
+    input, textarea, select {
+      font-family: 'Josefin Sans', sans-serif;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full overflow-auto" style="background: #1a1a2e;"><!-- Cover / Opening -->
+    <!--AUDIO-->
+<audio id="bg-music" loop>
+    <source 
+    src="https://raw.githubusercontent.com/fin0511/music/main/Lilas.mp3"
+    type="audio/mpeg">
+</audio>
+  <div id="cover" class="h-full w-full flex flex-col items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+   <div class="cover-overlay absolute inset-0"></div>
+   <div class="relative z-10 text-center px-6 animate-fade-in">
+    <p class="font-body text-sm tracking-[0.3em] uppercase mb-4" style="color: #c9a96e;">The Wedding of</p>
+    <h1 id="cover-names" class="font-display text-5xl md:text-7xl font-light mb-2" style="color: #f0e6d3;">Pina &amp; Firman</h1>
+    <div class="w-24 h-[1px] mx-auto my-6" style="background: #c9a96e;"></div>
+    <p id="cover-date" class="font-body text-lg tracking-wider mb-10" style="color: #e8d5b7;">16 April 2027</p><button id="open-btn" onclick="openInvitation()" class="font-body text-sm tracking-[0.2em] uppercase px-8 py-3 border rounded-full transition-all duration-300 hover:scale-105" style="color: #c9a96e; border-color: #c9a96e; background: transparent;"> <span class="flex items-center gap-2"> <i data-lucide="mail-open" style="width:16px;height:16px;"></i> Buka Undangan </span> </button>
+   </div><!-- Decorative elements -->
+   <div class="absolute top-10 left-10 w-32 h-32 rounded-full opacity-10 animate-float" style="background: #c9a96e;"></div>
+   <div class="absolute bottom-20 right-10 w-20 h-20 rounded-full opacity-10 animate-float" style="background: #c9a96e; animation-delay: 1.5s;"></div>
+  </div><!-- Main Content (hidden initially) -->
+  <div id="main-content" class="hidden w-full"><!-- Couple Section -->
+   <section class="w-full py-20 px-6 text-center section-hidden" style="background: #1a1a2e;">
+    <p class="font-body text-sm tracking-[0.3em] uppercase mb-6" style="color: #c9a96e;">Bismillahirrahmanirrahim</p>
+    <p class="font-body text-base max-w-lg mx-auto mb-12 leading-relaxed" style="color: #a0a0b0;">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami:</p>
+    <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16">
+     <div class="text-center">
+      <div class="w-32 h-32 mx-auto rounded-full mb-4 flex items-center justify-center" style="background: linear-gradient(135deg, #c9a96e, #e8d5b7);"><i data-lucide="user" style="width:48px;height:48px;color:#1a1a2e;"></i>
+      </div>
+      <h2 id="bride-display" class="font-display text-3xl" style="color: #f0e6d3;">Yusfa Afrina</h2>
+      <p class="font-body text-sm mt-1" style="color: #a0a0b0;">Putri dari Bpk.-  &amp; Ibu -</p>
+     </div>
+     <div class="font-display text-4xl animate-float" style="color: #c9a96e;">
+      &amp;
+     </div>
+     <div class="text-center">
+      <div class="w-32 h-32 mx-auto rounded-full mb-4 flex items-center justify-center" style="background: linear-gradient(135deg, #c9a96e, #e8d5b7);"><i data-lucide="user" style="width:48px;height:48px;color:#1a1a2e;"></i>
+      </div>
+      <h2 id="groom-display" class="font-display text-3xl" style="color: #f0e6d3;">Firman Nuralamsyah</h2>
+      <p class="font-body text-sm mt-1" style="color: #a0a0b0;">Putra dari Bpk. - &amp; Ibu -</p>
+     </div>
+    </div>
+   </section><!-- Countdown -->
+   <section class="w-full py-16 px-6 text-center section-hidden" style="background: #16213e;">
+    <p class="font-body text-sm tracking-[0.3em] uppercase mb-8" style="color: #c9a96e;">Menghitung Hari</p>
+    <div id="countdown" class="flex justify-center gap-4 md:gap-8">
+     <div class="text-center">
+      <div class="w-16 h-16 md:w-20 md:h-20 rounded-lg flex items-center justify-center mb-2" style="background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.3);"><span id="cd-days" class="font-display text-2xl md:text-3xl" style="color: #f0e6d3;">00</span>
+      </div><span class="font-body text-xs" style="color: #a0a0b0;">Hari</span>
+     </div>
+     <div class="text-center">
+      <div class="w-16 h-16 md:w-20 md:h-20 rounded-lg flex items-center justify-center mb-2" style="background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.3);"><span id="cd-hours" class="font-display text-2xl md:text-3xl" style="color: #f0e6d3;">00</span>
+      </div><span class="font-body text-xs" style="color: #a0a0b0;">Jam</span>
+     </div>
+     <div class="text-center">
+      <div class="w-16 h-16 md:w-20 md:h-20 rounded-lg flex items-center justify-center mb-2" style="background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.3);"><span id="cd-mins" class="font-display text-2xl md:text-3xl" style="color: #f0e6d3;">00</span>
+      </div><span class="font-body text-xs" style="color: #a0a0b0;">Menit</span>
+     </div>
+     <div class="text-center">
+      <div class="w-16 h-16 md:w-20 md:h-20 rounded-lg flex items-center justify-center mb-2" style="background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.3);"><span id="cd-secs" class="font-display text-2xl md:text-3xl" style="color: #f0e6d3;">00</span>
+      </div><span class="font-body text-xs" style="color: #a0a0b0;">Detik</span>
+     </div>
+    </div>
+   </section><!-- Event Details -->
+   <section class="w-full py-20 px-6 text-center section-hidden" style="background: #1a1a2e;">
+    <p class="font-body text-sm tracking-[0.3em] uppercase mb-10" style="color: #c9a96e;">Acara Pernikahan</p>
+    <div class="max-w-2xl mx-auto grid md:grid-cols-2 gap-8">
+     <div class="p-8 rounded-2xl" style="background: rgba(201,169,110,0.05); border: 1px solid rgba(201,169,110,0.2);"><i data-lucide="church" style="width:32px;height:32px;color:#c9a96e;margin:0 auto 12px;display:block;"></i>
+      <h3 class="font-display text-2xl mb-2" style="color: #f0e6d3;">Akad Nikah</h3>
+      <p id="ceremony-time-display" class="font-body text-sm mb-1" style="color: #c9a96e;">10:00 WIB</p>
+      <p id="event-date-display" class="font-body text-sm" style="color: #a0a0b0;">16 April 2027</p>
+     </div>
+     <div class="p-8 rounded-2xl" style="background: rgba(201,169,110,0.05); border: 1px solid rgba(201,169,110,0.2);"><i data-lucide="party-popper" style="width:32px;height:32px;color:#c9a96e;margin:0 auto 12px;display:block;"></i>
+      <h3 class="font-display text-2xl mb-2" style="color: #f0e6d3;">Resepsi</h3>
+      <p id="reception-time-display" class="font-body text-sm mb-1" style="color: #c9a96e;">12:00 WIB</p>
+      <p id="event-date-display2" class="font-body text-sm" style="color: #a0a0b0;">16 April 2027</p>
+     </div>
+    </div>
+    <div class="mt-10 p-6 rounded-2xl max-w-md mx-auto" style="background: rgba(201,169,110,0.05); border: 1px solid rgba(201,169,110,0.2);"><i data-lucide="map-pin" style="width:24px;height:24px;color:#c9a96e;margin:0 auto 8px;display:block;"></i>
+     <h4 id="venue-display" class="font-display text-xl mb-1" style="color: #f0e6d3;">Peterseli Kitchen</h4>
+     <p id="address-display" class="font-body text-sm" style="color: #a0a0b0;">Jl. -----------, Pekanbaru</p>
+    </div>
+   </section><!-- Gallery -->
+   <section class="w-full py-20 px-6 text-center section-hidden" style="background: #16213e;">
+    <p class="font-body text-sm tracking-[0.3em] uppercase mb-10" style="color: #c9a96e;">Galeri Kami</p>
+    <div class="max-w-3xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-3">
+     <div class="aspect-square rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #2a1a3e, #1a2a4e);">
+      <img src="Yn0lgDczBKbLQUOGgIWOkILNXhSqsK3rOKHzL4b9.jpg" alt="Foto"
+        style="width:100%; height:100%; object-fit:cover; border-radius: 12px;">
+     </div>
+     <div class="aspect-square rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #1a2a4e, #0f3460);">
+      <img src="Yn0lgDczBKbLQUOGgIWOkILNXhSqsK3rOKHzL4b9.jpg" alt="Foto"
+        style="width:100%; height:100%; object-fit:cover; border-radius: 12px;">
+     </div>
+     <div class="aspect-square rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #0f3460, #1a1a2e);">
+      <img src="Yn0lgDczBKbLQUOGgIWOkILNXhSqsK3rOKHzL4b9.jpg" alt="Foto"
+        style="width:100%; height:100%; object-fit:cover; border-radius: 12px;">
+     </div>
+     <div class="aspect-square rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #1a1a2e, #2a1a3e);">
+      <img src="Yn0lgDczBKbLQUOGgIWOkILNXhSqsK3rOKHzL4b9.jpg" alt="Foto"
+        style="width:100%; height:100%; object-fit:cover; border-radius: 12px;">
+     </div>
+     <div class="aspect-square rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #2a1a3e, #0f3460);">
+      <img src="Yn0lgDczBKbLQUOGgIWOkILNXhSqsK3rOKHzL4b9.jpg" alt="Foto"
+        style="width:100%; height:100%; object-fit:cover; border-radius: 12px;">
+     </div>
+     <div class="aspect-square rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #0f3460, #2a1a3e);">
+      <img src="Yn0lgDczBKbLQUOGgIWOkILNXhSqsK3rOKHzL4b9.jpg" alt="Foto"
+        style="width:100%; height:100%; object-fit:cover; border-radius: 12px;">
+     </div>
+    </div>
+   </section><!-- RSVP -->
+   <section class="w-full py-20 px-6 text-center section-hidden" style="background: #1a1a2e;">
+    <p class="font-body text-sm tracking-[0.3em] uppercase mb-4" style="color: #c9a96e;">Konfirmasi Kehadiran</p>
+    <p class="font-body text-sm mb-10 max-w-md mx-auto" style="color: #a0a0b0;">Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir</p>
+    <form id="rsvp-form" class="max-w-md mx-auto text-left space-y-4">
+     <div><label for="guest-name" class="font-body text-xs tracking-wider uppercase block mb-1" style="color: #c9a96e;">Nama</label> <input type="text" id="guest-name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-lg font-body text-sm outline-none transition-all focus:ring-2" style="background: rgba(201,169,110,0.05); border: 1px solid rgba(201,169,110,0.3); color: #f0e6d3; --tw-ring-color: #c9a96e;">
+     </div>
+     <div><label for="attendance" class="font-body text-xs tracking-wider uppercase block mb-1" style="color: #c9a96e;">Kehadiran</label> <select id="attendance" required class="w-full px-4 py-3 rounded-lg font-body text-sm outline-none transition-all focus:ring-2" style="background: #16213e; border: 1px solid rgba(201,169,110,0.3); color: #f0e6d3; --tw-ring-color: #c9a96e;"> <option value="">Pilih...</option> <option value="hadir">Hadir</option> <option value="tidak_hadir">Tidak Hadir</option> <option value="mungkin">Masih Ragu</option> </select>
+     </div>
+     <div><label for="message" class="font-body text-xs tracking-wider uppercase block mb-1" style="color: #c9a96e;">Ucapan &amp; Doa</label> <textarea id="message" rows="3" placeholder="Tulis ucapan untuk kedua mempelai..." class="w-full px-4 py-3 rounded-lg font-body text-sm outline-none transition-all focus:ring-2 resize-none" style="background: rgba(201,169,110,0.05); border: 1px solid rgba(201,169,110,0.3); color: #f0e6d3; --tw-ring-color: #c9a96e;"></textarea>
+     </div><button type="submit" id="rsvp-btn" class="w-full py-3 rounded-lg font-body text-sm tracking-wider uppercase transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2" style="background: linear-gradient(135deg, #c9a96e, #e8d5b7); color: #1a1a2e;"> <i data-lucide="send" style="width:16px;height:16px;"></i> Kirim </button>
+    </form>
+    <div id="rsvp-success" class="hidden mt-6 p-4 rounded-lg max-w-md mx-auto" style="background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.3);"><i data-lucide="check-circle" style="width:32px;height:32px;color:#c9a96e;margin:0 auto 8px;display:block;"></i>
+     <p class="font-body text-sm" style="color: #f0e6d3;">Terima kasih atas konfirmasi Anda! 💐</p>
+    </div>
+   </section><!-- Footer -->
+   <section class="w-full py-12 px-6 text-center" style="background: #0f3460;">
+    <div class="font-display text-3xl mb-2" style="color: #c9a96e;">
+     ♥
+    </div>
+    <p id="footer-names" class="font-display text-2xl mb-2" style="color: #f0e6d3;">Pina &amp; Firman</p>
+    <p class="font-body text-xs tracking-wider" style="color: #a0a0b0;">Terima kasih atas doa dan restunya</p>
+   </section>
+  </div><!-- Music Toggle --> <button id="music-btn" onclick="toggleMusic()" class="fixed bottom-6 right-6 w-12 h-12 rounded-full flex items-center justify-center z-50 transition-all hover:scale-110 hidden" style="background: rgba(201,169,110,0.2); border: 1px solid rgba(201,169,110,0.4);"> <i data-lucide="music" style="width:20px;height:20px;color:#c9a96e;"></i> </button>
+  <script>
+    // Config and SDK
+    const defaultConfig = {
+      bride_name: 'Anisa Putri',
+      groom_name: 'Rizky Pratama',
+      wedding_date: '14 Februari 2025',
+      venue_name: 'Grand Ballroom Hotel Mulia',
+      venue_address: 'Jl. Asia Afrika No. 8, Jakarta Selatan',
+      ceremony_time: '10:00 WIB',
+      reception_time: '12:00 WIB',
+      background_color: '#1a1a2e',
+      surface_color: '#16213e',
+      text_color: '#f0e6d3',
+      accent_color: '#c9a96e',
+      muted_color: '#a0a0b0'
+    };
+
+    let config = { ...defaultConfig };
+
+    // Element SDK
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (cfg) => {
+        config = { ...defaultConfig, ...cfg };
+        document.getElementById('cover-names').textContent = `${config.bride_name.split(' ')[0]} & ${config.groom_name.split(' ')[0]}`;
+        document.getElementById('cover-date').textContent = config.wedding_date;
+        document.getElementById('bride-display').textContent = config.bride_name;
+        document.getElementById('groom-display').textContent = config.groom_name;
+        document.getElementById('venue-display').textContent = config.venue_name;
+        document.getElementById('address-display').textContent = config.venue_address;
+        document.getElementById('ceremony-time-display').textContent = config.ceremony_time;
+        document.getElementById('reception-time-display').textContent = config.reception_time;
+        document.getElementById('event-date-display').textContent = config.wedding_date;
+        document.getElementById('event-date-display2').textContent = config.wedding_date;
+        document.getElementById('footer-names').textContent = `${config.bride_name.split(' ')[0]} & ${config.groom_name.split(' ')[0]}`;
+      },
+      mapToCapabilities: (cfg) => ({
+        recolorables: [
+          { get: () => cfg.background_color || defaultConfig.background_color, set: (v) => { cfg.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => cfg.surface_color || defaultConfig.surface_color, set: (v) => { cfg.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => cfg.text_color || defaultConfig.text_color, set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => cfg.accent_color || defaultConfig.accent_color, set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+          { get: () => cfg.muted_color || defaultConfig.muted_color, set: (v) => { cfg.muted_color = v; window.elementSdk.setConfig({ muted_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (cfg) => new Map([
+        ['bride_name', cfg.bride_name || defaultConfig.bride_name],
+        ['groom_name', cfg.groom_name || defaultConfig.groom_name],
+        ['wedding_date', cfg.wedding_date || defaultConfig.wedding_date],
+        ['venue_name', cfg.venue_name || defaultConfig.venue_name],
+        ['venue_address', cfg.venue_address || defaultConfig.venue_address],
+        ['ceremony_time', cfg.ceremony_time || defaultConfig.ceremony_time],
+        ['reception_time', cfg.reception_time || defaultConfig.reception_time]
+      ])
+    });
+
+    // Data SDK
+    const dataHandler = { onDataChanged(data) {} };
+    window.dataSdk.init(dataHandler);
+
+    // Open invitation
+   function openInvitation() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('main-content').classList.remove('hidden');
+
+  // tampilkan tombol music
+  document.getElementById('music-btn').classList.remove('hidden');
+
+  const music = document.getElementById('bg-music');
+  music.volume = 0.3;
+  music.play();
+
+  createPetals();
+  observeSections();
+  startCountdown();
+}
+    // Countdown
+    function startCountdown() {
+      const target = new Date('2027-04-16T00:00:00').getTime();
+      function update() {
+        const now = new Date().getTime();
+        const diff = target - now;
+        if (diff <= 0) {
+          document.getElementById('cd-days').innerText = '00';
+          document.getElementById('cd-hours').innerText = '00';
+          document.getElementById('cd-mins').innerText = '00';
+          document.getElementById('cd-secs').innerText = '00';
+          return;
+        }
+        const d = Math.floor(diff / (1000*60*60*24));
+        const h = Math.floor((diff / (1000*60*60)) % 24);
+        const m = Math.floor((diff / (1000*60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        document.getElementById('cd-days').innerText = String(d).padStart(2, '0');
+        document.getElementById('cd-hours').innerText = String(h).padStart(2, '0');
+        document.getElementById('cd-mins').innerText = String(m).padStart(2, '0');
+        document.getElementById('cd-secs').innerText = String(s).padStart(2, '0');
+      }
+      update();
+      setInterval(update, 1000);
+    }
+    
+
+    // Scroll reveal
+    function observeSections() {
+      const sections = document.querySelectorAll('.section-hidden');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('section-visible');
+          }
+        });
+      }, { threshold: 0.15 });
+      sections.forEach(s => observer.observe(s));
+    }
+
+    // Petals
+    function createPetals() {
+      const colors = ['#c9a96e', '#e8d5b7', '#f0e6d3'];
+      for (let i = 0; i < 12; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal animate-petal';
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+        petal.style.animationDuration = (5 + Math.random() * 8) + 's';
+        petal.style.animationDelay = Math.random() * 6 + 's';
+        petal.style.opacity = '0.6';
+        document.body.appendChild(petal);
+      }
+    }
+
+    // Music (Web Audio API)
+    let isPlaying = true;
+    function toggleMusic() {
+  const music = document.getElementById('bg-music');
+  const btn = document.getElementById('music-btn');
+
+  music.volume = 0.3;
+
+  if (music.paused) {
+    music.play();
+
+    btn.innerHTML = `
+      <i data-lucide="music"
+         style="width:20px;height:20px;color:#c9a96e;"></i>
+    `;
+  } else {
+    music.pause();
+
+    btn.innerHTML = `
+      <i data-lucide="music-2"
+         style="width:20px;height:20px;color:#c9a96e;"></i>
+    `;
+  }
+
+  lucide.createIcons();
+}
+
+    function playMelody() {
+      const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 659.25, 523.25, 587.33];
+      let time = audioCtx.currentTime;
+      function loop() {
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, time + i * 0.6);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + i * 0.6 + 0.55);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(time + i * 0.6);
+          osc.stop(time + i * 0.6 + 0.6);
+        });
+        time += notes.length * 0.6 + 0.5;
+        setTimeout(loop, notes.length * 600 + 500);
+      }
+      loop();
+    }
+
+    // RSVP Form
+    document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('rsvp-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="animate-pulse">Mengirim...</span>';
+
+      const result = await window.dataSdk.create({
+        guest_name: document.getElementById('guest-name').value,
+        attendance: document.getElementById('attendance').value,
+        message: document.getElementById('message').value || '',
+        submitted_at: new Date().toISOString()
+      });
+
+      if (result.isOk) {
+        document.getElementById('rsvp-form').classList.add('hidden');
+        document.getElementById('rsvp-success').classList.remove('hidden');
+      } else {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="send" style="width:16px;height:16px;"></i> Kirim RSVP';
+        lucide.createIcons();
+        const toast = document.createElement('div');
+        toast.className = 'toast font-body text-sm';
+        toast.style.cssText = 'background:#c9a96e;color:#1a1a2e;';
+        toast.textContent = 'Gagal mengirim. Coba lagi.';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+      }
+    });
+
+    lucide.createIcons();
+    startCountdown()
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fb2234d355debfc',t:'MTc3ODY4MDI4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
